@@ -74,8 +74,7 @@ isFBInit = false
 
 {{< /wrap >}}
 
-※問題pdf1が読み込めなかった人は問題pdf2, 問題pdf3を開いてください（中身は同じものです）．  
-※（2026年12月22日現在問題pdf3は調整中です）  
+※問題pdf1が読み込めなかった人は問題pdf2, 問題pdf3を開いてください（中身は同じものです）．
 ※解答用ページ（スプレッドシート）で適切に解答が入力できた方は，解答用エクセルファイルの提出はしないでください．  
 ※**体験版はメール提出しないでください**．体験版は採点しませんので，体験版の解答は同じ問題である お試し問題1. インドネシア語 と JOL2022-5 ティンリン語 のものを参照してください．
 
@@ -175,10 +174,10 @@ isFBInit = false
 | ア) | 薬 | karu | karu |
 | イ) | 子ども | ngaleke | rengaleke |
 | ウ) | 犬 | bilis | bilis |
-| エ) | 友人 | secheli | resecheli |
+| エ) | 少年 | buik | rebuik |
 | オ) | 教師 | sensei | [ 1 ] |
 | カ) | 車 | mlai | [ 2 ] |
-| キ) | 少年 | buik | [ 3 ] |
+| キ) | 友人 | secheli | [ 3 ] |
 {{< /table >}}
 
 空欄[ 1 ]～[ 3 ]を埋めなさい． [3点, 完答]
@@ -187,15 +186,15 @@ isFBInit = false
 
 | | | | |
 | ------------ | --------- | --------- | ----------------- |
-| 1. resensei | 2. mlai | 3. rebuik | ←正解 (3点) |
-| 1. resensei | 2. remlai | 3. rebuik | ←得点なし (0点) |
-| 1. sensei | 2. mlai | 3. buik | ←得点なし (0点) |
+| 1. resensei | 2. mlai | 3. resecheli | ←正解 (3点) |
+| 1. resensei | 2. remlai | 3. resecheli | ←得点なし (0点) |
+| 1. sensei | 2. mlai | 3. secheli | ←得点なし (0点) |
 {{< /table >}}
 {{< list class="d-sm-none" style="list-style-type: none" >}}
 
-- 1\. resensei 2. mlai   3. rebuik ←正解 (3点)
-- 1\. resensei 2. remlai 3. rebuik ←得点なし (0点)
-- 1\. sensei   2. mlai   3. buik   ←得点なし (0点)
+- 1\. resensei 2. mlai   3. resecheli ←正解 (3点): 人には re- がつく
+- 1\. resensei 2. remlai 3. resecheli ←得点なし (0点)
+- 1\. sensei   2. mlai   3. secheli   ←得点なし (0点)
 {{< /list >}}
 {{< /simplebox >}}
 
