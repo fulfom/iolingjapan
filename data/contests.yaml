@@ -263,14 +263,14 @@ upcomingContests:
     # result: "/result/jol2027/"
     # record: "/record-jol/#jol2027結果"
     # status: "pre" #応募開始前
-    status: "entryopen" #応募開始後
-    # status: "demositeopen" #事前準備オープン
+    # status: "entryopen" #応募開始後
+    status: "demositeopen" #事前準備オープン
     # status: "siteopen" #会場オープン
     # status: "marking" #採点中
     # status: "resultopen" #結果公開
     entry: "/entry/jol2027/"
     entryui: "/entry/jol2027/"
-    # demosite: "/contest/jol2027/demo"
+    demosite: "/contest/jol2027/demo"
     # site: "/contest/jol2027/contest"
     public: true
   - id: aplo2027
