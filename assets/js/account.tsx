@@ -389,23 +389,23 @@ const App = () => {
         {isAdmin ? <a href="/contest/jol2027/contest-admin/" className="btn btn-info btn-small ms-3" role="button">JOL2027本番Admin</a> : <></>}
         {isAdmin ? <a href="/contest/jol2027/demo-admin/" className="btn btn-info btn-small ms-3" role="button">JOL2027デモAdmin</a> : <></>}
         {// 応募受付中
-            isIsPaidLoaded && isIsEntriedLoaded && !isPaid ? <>
-                {news}
-                {messagePreOrder}
-            </>
-                : <></>}
+            // isIsPaidLoaded && isIsEntriedLoaded && !isPaid ? <>
+            //     {news}
+            //     {messagePreOrder}
+            // </> : <></>
+        }
         {// 応募終了後
-        /* {isIsPaidLoaded ? <>
-            {news}
-            {isPaid && emails}
-            {!isPaid && message2}
-        </> :
-            <div className="simple-box placeholder-glow">
+            isIsPaidLoaded ? <>
+                {news}
+                {isPaid && emails}
+                {!isPaid && message2}
+            </> : <div className="simple-box placeholder-glow">
                 <span className="box-title placeholder col-1"></span>
                 <p className="placeholder w-100"></p>
                 <p className="placeholder w-75"></p>
                 <p className="placeholder w-50"></p>
-            </div>} */}
+            </div>
+        }
         {// JOL時期以外
         /* {news} */}
         {contests}
