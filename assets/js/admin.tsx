@@ -53,13 +53,21 @@ type UserInfo = {
 function App() {
     const [user, setUser] = useState<User | null>(null);
     const [history, setHistory] = useState<{ [key: string]: { [key: string]: any } }>({});
-    const [users, setUsers] = useState<{ [uid: string]: UserInfo }>({});
-    const [orders, setOrders] = useState<{ [key: string]: boolean }>({});
+    const [usersData, setUsersData] = useState<Record<string, UserInfo> | null>(null);
+    const [ordersData, setOrdersData] = useState<Record<string, boolean> | null>(null);
+    const users = usersData ?? {};
+    const orders = ordersData ?? {};
     const [transfers, setTransfers] = useState<{ [key: string]: { source: string, target: string, name: string, memo: string, timestamp: number } }>({});
     const [usersPreviousYear, setUsersPreviousYear] = useState<{ [uid: string]: UserInfo }>({});
     const [selectedId, setSelectedId] = useState("jol2027");
 
     const [navtab, setNavtab] = useState("orderTransfer");
+    const unpaidUsers = useMemo(() => {
+        if (!usersData || !ordersData) return null;
+        return Object.entries(usersData).filter(([, applicant]) =>
+            applicant.email && !ordersData[applicant.email.replace(/\./g, "=").toLowerCase()]
+        );
+    }, [usersData, ordersData]);
 
     // const transferFormSource = useRef<HTMLInputElement>(null);
     const transferFormName = useRef<HTMLInputElement>(null);
@@ -139,13 +147,11 @@ function App() {
 
         console.log("fetching data")
         const unsubscribeUsers = onValue(refUsers, (sn) => {
-            if (!sn.val()) return;
-            const { iJzZm4b685VtudLmpnAVlO8EJc93, R0LNjJBhu6fWozNcw29WmP9zHSC2, ...snval }: { [uid: string]: UserInfo } = sn.val()
-            setUsers(snval);
+            const { iJzZm4b685VtudLmpnAVlO8EJc93, R0LNjJBhu6fWozNcw29WmP9zHSC2, ...snval }: { [uid: string]: UserInfo } = sn.val() ?? {};
+            setUsersData(snval);
         });
         const unsubscribeOrders = onValue(refOrders, (sn) => {
-            if (!sn.val()) return;
-            setOrders(sn.val())
+            setOrdersData(sn.val() ?? {});
         });
         const unsubscribePreviousYear = onValue(refUsersPreviousYear, (sn) => {
             if (!sn.val()) return;
@@ -247,7 +253,11 @@ function App() {
 
     return (
         <>
-            <Form.Select aria-label="Select Year" value={selectedId} onChange={(e) => setSelectedId(e.target.value)}>
+            <Form.Select aria-label="Select Year" value={selectedId} onChange={(e) => {
+                setUsersData(null);
+                setOrdersData(null);
+                setSelectedId(e.target.value);
+            }}>
                 <option value="jol2027">JOL2027</option>
                 <option value="jol2026">JOL2026</option>
                 <option value="jol2025">JOL2025</option>
@@ -298,6 +308,9 @@ function App() {
                         </Nav.Item>
                         <Nav.Item>
                             <Nav.Link eventKey="groupOrder">グループオーダー</Nav.Link>
+                        </Nav.Item>
+                        <Nav.Item>
+                            <Nav.Link eventKey="unpaid">未払い一覧</Nav.Link>
                         </Nav.Item>
                     </Nav>
                     {navtab === "orderTransfer" && <>
@@ -429,6 +442,32 @@ function App() {
                                 </tr>}
                             </tbody>
                         </Table>
+                    </>}
+                    {navtab === "unpaid" && <>
+                        <h2>{CONTEST_DATA[selectedId].name} 未払い一覧</h2>
+                        {unpaidUsers === null ? <p>読み込み中…</p> : <>
+                            <p>{unpaidUsers.length}人</p>
+                            <Table responsive>
+                                <thead>
+                                    <tr>
+                                        <th>氏名</th>
+                                        <th>メールアドレス</th>
+                                        <th>参加枠</th>
+                                        <th>学校名</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {unpaidUsers.map(([uid, applicant]) => (
+                                        <tr key={uid}>
+                                            <td>{applicant.name}</td>
+                                            <td>{applicant.email}</td>
+                                            <td>{applicant.spot === "flag" ? "選抜" : applicant.spot === "award" ? "オープン" : "—"}</td>
+                                            <td>{applicant.schoolName}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </Table>
+                        </>}
                     </>}
                     <h2>{CONTEST_DATA[selectedId].name} 選抜疑惑</h2>
                     <Button className="mb-3" onClick={() => {
