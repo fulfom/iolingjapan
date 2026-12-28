@@ -1,0 +1,8 @@
+services:
+  node:
+    image: node:lts
+    working_dir: /iolingjapan
+    volumes:
+      - .:/iolingjapan
+    stdin_open: true
+    tty: true

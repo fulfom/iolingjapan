@@ -2,7 +2,7 @@
 title = "JOL2027競技会場"
 importTSX = "js/contest/jol2027/contest.tsx"
 type="page"
-draft = true
+draft = false
 isFBInit = false
 +++
 
@@ -58,6 +58,7 @@ isFBInit = false
 
 ※問題pdf1が読み込めなかった人は問題pdf2, 問題pdf3を開いてください（中身は同じものです）．  
 ※解答用ページ（スプレッドシート）で適切に解答が入力できた方は，解答用エクセルファイルの提出はしないでください．  
+※解答用ページ（スプレッドシート）は自動で保存され，競技終了時刻になったら自動で提出されます．メールで提出する必要があるのは解答用エクセルファイルを使った場合のみです．
 
 <div id="qa" ></div>
 
