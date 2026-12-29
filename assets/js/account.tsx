@@ -316,6 +316,7 @@ const App = () => {
 
     const news = useMemo(() => <div className="simple-box">
         <span className="box-title">お知らせ</span>
+        <p>2026/12/29: JOL2027の競技は終了しました．現在採点中です．</p>
         {/* <p>2027/01/19: <a href="/result/jol2027/">JOL2027結果発表</a></p> */}
     </div>, [isPaid])
 
@@ -394,7 +395,7 @@ const App = () => {
             //     {messagePreOrder}
             // </> : <></>
         }
-        {// 応募終了後
+        {// 応募終了後～結果発表後まで
             isIsPaidLoaded ? <>
                 {news}
                 {isPaid && emails}

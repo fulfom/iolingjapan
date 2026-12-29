@@ -7,7 +7,8 @@ aliases = ["/past-applications/"]
 
 {{% simplebox "お知らせ" %}}
 
-2025年12月22日: [応募者向け] [JOL2026事前準備ページを公開しました．接続テストなどを行ってください．](/account/)  
+2026年12月22日: [応募者向け] [JOL2027事前準備ページを公開しました．接続テストなどを行ってください．](/account/)  
+2026年12月29日: JOL2027競技終了しました．1133名の応募がありました．ご参加ありがとうございました．現在採点中です．結果は3週間後の1月19日（火）に発表します．[応募者ページから](/account/)から確認できます．
 
 ※応募者向けメールが受け取れていない方は，[応募者ページから](/account/)からメール履歴を確認してください．
 
@@ -314,7 +315,7 @@ IOL2027はタイのバンコクで開催されます．
 
 ---
 
-<div class="centralize mb-5"><a class="btn btn-template-primary text-decoration-none d-block" onclick="location.href='/login/'">応募はこちら</a></div>
+<div class="centralize mb-5"><a class="btn btn-template-primary text-decoration-none d-block" onclick="location.href='/login/'">応募・応募者ページはこちら</a></div>
 
 {{< card-header title="以前の受験案内" >}}
 {{< list class="list-group list-group-flush list-fill-link" liclass="list-group-item" >}}

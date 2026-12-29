@@ -2,7 +2,7 @@
 title = "JOL2027事前準備"
 importTSX = "js/contest/jol2027/demo.tsx"
 type="page"
-draft = false
+draft = true
 isFBInit = false
 +++
 
