@@ -8,6 +8,7 @@ import { Button, ButtonGroup, Card, Collapse } from "react-bootstrap"
 import { useObjectVal } from "react-firebase-hooks/database"
 import { User } from "firebase/auth"
 import { useTimer } from "react-timer-hook"
+import { QRCodeSVG } from "qrcode.react"
 
 const rootQA = createRoot(document.getElementById("qa")!);
 const rootContestantInfoTable = createRoot(document.getElementById("contestant-info-table")!);
@@ -69,6 +70,30 @@ const Timer = ({ expiryTimestamp }: { expiryTimestamp: Date }) => {
             }
         </div> */}
     </>
+}
+
+type InterviewInfo = {
+    message?: string;
+    link?: string;
+}
+
+const Interview = ({ uid }: { uid: string }) => {
+    const [interview, interviewloading, interviewerror] = useObjectVal<InterviewInfo>(ref(db, `/contests/jol2027/interview/${uid}`));
+    const message = interview?.message;
+    const link = interview?.link?.trim();
+    if (interviewloading) return <></>;
+
+    if (!message) return <p>[面接対象は未発表です．競技終了後，面接対象になるとここに面接用のリンクが表示されます．]</p>;
+
+    return <div className="mb-3">
+        {message && <p style={{ whiteSpace: "pre-wrap" }}><i className="fas fa-check fa-fw"></i>{message}</p>}
+        {link && <>
+            <a className="text-break" href={link} target="_blank" rel="noopener noreferrer">{link}</a>
+            <div>
+                <QRCodeSVG value={link} size={200} marginSize={4} className="img-fluid" title="面接用リンクのQRコード" />
+            </div>
+        </>}
+    </div>
 }
 
 const Links = ({ user, uid }: { user: any, uid: string }) => {
@@ -168,7 +193,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
                     onValue(ref(db, '/contests/jol2027/users/' + user.uid), (snapshot1) => {
                         const userInfo = snapshot1.val()
                         if (userInfo) {
-                            rootContestantInfoTable.render(
+                            rootContestantInfoTable.render(<>
                                 <table className="list-like ms-3">
                                     <tbody>
                                         <tr>
@@ -185,6 +210,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
                                         </tr>
                                     </tbody>
                                 </table>
+                                {userInfo.spot === "flag" && <Interview uid={user.uid} />}</>
                             )
                             createRoot(document.getElementById("links")!).render(<Links user={userInfo} uid={user.uid} />)
                             for (const elem of Array.from(document.getElementsByClassName("only-flag") as HTMLCollectionOf<HTMLElement>)) {

@@ -19,8 +19,8 @@ import { MessageList, QuestionList } from "./QuestionList";
 import React, { useEffect, useMemo, useState } from "react";
 import QuestionForm from "./QuestionForm";
 import { AuthProvider, useAuthContext } from './AuthProvider';
-import { useList } from "react-firebase-hooks/database";
-import { equalTo, orderByChild, push, query, ref, runTransaction, serverTimestamp } from "firebase/database";
+import { useList, useObjectVal } from "react-firebase-hooks/database";
+import { orderByChild, query, ref, runTransaction, serverTimestamp } from "firebase/database";
 import { db } from "@js/firebase-initialize";
 import { Post, QuestionType } from "./Question";
 import { formatDistanceToNow } from "date-fns";
@@ -60,7 +60,7 @@ function EditForm({ contId, site, dataKey, type, initialValue, setIsEditing }: {
         setQuestionContent('');
     };
 
-    const placeholder = type === "reply" && "返答を入力" || "message" && "連絡を編集" || ""
+    const placeholder = type === "reply" && "返答を入力" || "連絡を編集" || ""
     return <Form onSubmit={handleSubmit} onKeyDown={(e) => {
         if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { handleSubmit(e) }
         if (e.key === "Enter") { e.preventDefault() }
@@ -187,7 +187,7 @@ function PostCardAdmin({ post, type, poster, dataKey }: { post: Post, type: "q" 
     }
 }
 
-export const QuestionAdmin = ({ dataKey, question, contId, site }: { dataKey: string | null, question: QuestionType, contId: string, site: string }) => {
+export const QuestionAdmin = ({ dataKey, question, email, contId, site }: { dataKey: string | null, question: QuestionType, email?: string, contId: string, site: string }) => {
     const [isEditing, setIsEditing] = useState(false);
 
     const handleEdit = () => {
@@ -196,7 +196,7 @@ export const QuestionAdmin = ({ dataKey, question, contId, site }: { dataKey: st
 
     return <Card body bg='light'>
         <div className='d-flex'>
-            <PostCardAdmin post={question.question} type="q" poster={question.poster} dataKey={dataKey} />
+            <PostCardAdmin post={question.question} type="q" poster={email || question.poster} dataKey={dataKey} />
             <Button variant="primary" className="flex-shrink-0 ms-auto mb-auto mt-0 btn-small" onClick={handleEdit}>{isEditing ? <i className="fas fa-times"></i> : "返答する"}</Button>
         </div>
         {isEditing ? <div>
@@ -207,17 +207,19 @@ export const QuestionAdmin = ({ dataKey, question, contId, site }: { dataKey: st
 };
 
 export function QuestionListAdmin({ contId, site }: { contId: string, site: string }) {
-    // const user = useAuthContext();
-    const [questions, loading, error] = useList(query(ref(db, `/contests/${contId}/qa/${site}/posts/`)))
+    const [questions, loading] = useList(ref(db, `/contests/${contId}/qa/${site}/posts/`));
+    const [users] = useObjectVal<Record<string, { email?: string }>>(ref(db, `/contests/${contId}/users`));
 
     const [limitToBeReplyed, setLimitToBeReplyed] = useState(false);
     const [limitPoster, setLimitPoster] = useState("");
-
-    const visibleQuestions = questions?.filter((v) => (v.val() &&
-        (!limitToBeReplyed || !v.val().reply) &&
-        (!limitPoster || v.val().poster === limitPoster) &&
-        (!v.val().question.cancel)
-    ))
+    const posterFilter = limitPoster.trim();
+    const visibleQuestions = questions?.flatMap(snapshot => {
+        const question: QuestionType | null = snapshot.val();
+        if (!question || question.question.cancel || (limitToBeReplyed && question.reply)) return [];
+        const email = users?.[question.poster]?.email;
+        if (posterFilter && question.poster !== posterFilter && email !== posterFilter) return [];
+        return [{ dataKey: snapshot.key, question, email }];
+    });
 
     const clearLimitations = () => {
         setLimitToBeReplyed(false);
@@ -232,14 +234,15 @@ export function QuestionListAdmin({ contId, site }: { contId: string, site: stri
             </div>
             <div className="d-flex align-items-baseline">
                 <p className="flex-shrink-0 me-2">投稿者</p>
-                <Form.Control type="text" onChange={(e) => setLimitPoster(e.target.value)} />
+                <Form.Control type="text" placeholder="メールアドレスまたはUID" value={limitPoster} onChange={(e) => setLimitPoster(e.target.value)} />
             </div>
             <p>条件: {limitToBeReplyed && "未返答"} {limitPoster && `投稿者=${limitPoster}`}</p>
-            {!loading ? visibleQuestions && visibleQuestions.length ? visibleQuestions.toReversed().map((questionSnapshot) => (
+            {!loading ? visibleQuestions && visibleQuestions.length ? visibleQuestions.toReversed().map(({ dataKey, question, email }) => (
                 <QuestionAdmin
-                    key={questionSnapshot.key}
-                    dataKey={questionSnapshot.key}
-                    question={questionSnapshot.val()}
+                    key={dataKey}
+                    dataKey={dataKey}
+                    question={question}
+                    email={email}
                     contId={contId} site={site}
                 />)
             ) : <div>個別の質問はありません</div> : <>読み込み中</>}
