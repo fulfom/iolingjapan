@@ -2,7 +2,7 @@
 title = "JOL2027競技会場"
 importTSX = "js/contest/jol2027/contest.tsx"
 type="page"
-draft = false
+draft = true
 isFBInit = false
 +++
 
